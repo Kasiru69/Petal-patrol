@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal patrol</title>
+<meta name="claude:search" content="A small garden defence game made as a New Year gift. Plant flowers to stop snails, beetles and caterpillars from crossing the garden, and win to see a New Year message.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+/* layout: header, stats, portrait garden, seed tray */
+:root{--bg:#f3f7e8;--fg:#263c22;--card:#fff;--accent:#c23a6b;--line:#9bb87a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141d12;--fg:#e9f2df;--card:#233020;--accent:#ff8db3;--line:#52703f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141d12;--fg:#e9f2df;--card:#233020;--accent:#ff8db3;--line:#52703f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:'Baloo 2',sans-serif;font-size:16px;text-align:center}
+main{max-width:360px;margin:auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;color:var(--accent);font-size:1.8rem;line-height:1.2}
+#stats{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+#wrap{position:relative}
+canvas{width:100%;display:block;border-radius:14px;touch-action:manipulation}
+#over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;background:var(--card);border-radius:14px}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:12px}
+#tray{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#tray button{padding:4px 0;font-size:.8rem;line-height:1.3}
+#tray button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#go,#again{background:var(--accent);border:0;color:var(--bg);padding:8px 24px;margin-top:12px}
+#hint{margin:6px 0;min-height:1.5em;font-size:.9rem}
+#guide{text-align:left}
+#guide li{margin:6px 0;list-style:none}
+#guide ul{padding:0}
+#guide h2,#guide>p{text-align:center}
+[hidden]{display:none!important}
+#mute{padding:2px 10px;margin-top:4px}
+</style>
+<main>
+<h1>Petal patrol</h1>
+<section id="guide">
+<h2>Meet your flowers</h2>
+<p>Pests crawl down the garden. Plant flowers to stop them. You have 3 hearts.</p>
+<ul id="list"></ul>
+<p>Tap a flower, then tap a square. Water drops pay for planting and refill over time.</p>
+<p><button id="go">Start the game</button></p>
+</section>
+<section id="game" hidden>
+<div id="stats"><span id="drops"></span><span id="hearts"></span><span id="left"></span></div>
+<div id="wrap">
+<canvas id="c" width="600" height="840" aria-label="Garden. Tap a square to plant the chosen flower."></canvas>
+<div id="over" hidden><h2 id="t"></h2><p id="m"></p><button id="again">Play again</button></div>
+</div>
+<div id="tray"></div>
+<p id="hint"></p>
+<button id="mute">Sound on</button>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/brython@3.12.5/brython.min.js"></script>
+<script type="text/python" src="game.py"></script>
